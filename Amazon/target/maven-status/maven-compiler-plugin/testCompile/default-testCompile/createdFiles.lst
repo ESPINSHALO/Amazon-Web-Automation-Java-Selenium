@@ -1,0 +1,9 @@
+pages/CartPage.class
+pages/SearchResultsPage.class
+pages/ProductPage.class
+pages/DealsPage.class
+tests/AmazonFlowTest.class
+pages/HomePage.class
+base/BaseTest.class
+pages/SignInPage.class
+utils/DriverFactory.class

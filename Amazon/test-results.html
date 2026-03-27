@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Automation – Test Results</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #f5f5f5; }
+    h1 { color: #232f3e; margin-bottom: 0.25rem; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #232f3e; color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .pass { color: #0a7c42; font-weight: 600; }
+    .fail { color: #c41e3a; font-weight: 600; }
+    .summary { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .badge { padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+    .badge-total { background: #232f3e; color: #fff; }
+    .badge-passed { background: #0a7c42; color: #fff; }
+    .badge-failed { background: #c41e3a; color: #fff; }
+    a { color: #0066c0; }
+  </style>
+</head>
+<body>
+  <h1>Amazon Automation – Test Results</h1>
+  <p class="meta">Run: All 11 tests · Browser: Chrome · Target: https://www.amazon.in/</p>
+
+  <div class="summary">
+    <span class="badge badge-total">Total: 11</span>
+    <span class="badge badge-passed">Passed: 4</span>
+    <span class="badge badge-failed">Failed: 7</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Test Case</th>
+        <th>Result</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>testHomePageTitle</td><td class="pass">PASSED</td><td>Home page title contains "Amazon"</td></tr>
+      <tr><td>2</td><td>testSearchProductShowsResults</td><td class="fail">FAILED</td><td>Search box not found (page state from previous test)</td></tr>
+      <tr><td>3</td><td>testLaptopAddToCartCheckoutToPaymentGateway</td><td class="pass">PASSED</td><td>E2E flow: start URL → laptop → cart → checkout</td></tr>
+      <tr><td>4</td><td>testOpenFirstSearchResult</td><td class="fail">FAILED</td><td>Search box not found</td></tr>
+      <tr><td>5</td><td>testAddToCartIncrementsCount</td><td class="fail">FAILED</td><td>Add to cart button not found (product may open in new tab)</td></tr>
+      <tr><td>6</td><td>testCartPageLoads</td><td class="pass">PASSED</td><td>Cart page loads, item count ≥ 0</td></tr>
+      <tr><td>7</td><td>testInvalidLoginShowsError</td><td class="fail">FAILED</td><td>Email field ap_email not found (Amazon may use ap_email_login)</td></tr>
+      <tr><td>8</td><td>testBuyNowButtonPresent</td><td class="fail">FAILED</td><td>Product title / page not found (new tab or layout)</td></tr>
+      <tr><td>9</td><td>testHoverAccountLists</td><td class="pass">PASSED</td><td>Hover shows "Sign in"</td></tr>
+      <tr><td>10</td><td>testSearchSuggestionsAppear</td><td class="fail">FAILED</td><td>Search box not found</td></tr>
+      <tr><td>11</td><td>testNavigateToTodaysDeals</td><td class="fail">FAILED</td><td>"Today's Deals" link not found (page state)</td></tr>
+    </tbody>
+  </table>
+
+  <p class="meta" style="margin-top: 1.5rem;">
+    Full report: <a href="target/surefire-reports/emailable-report.html">target/surefire-reports/emailable-report.html</a><br>
+    Open this file in your browser from the project folder: <code>Assureway/test-results.html</code>
+  </p>
+</body>
+</html>
